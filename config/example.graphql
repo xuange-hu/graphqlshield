@@ -1,0 +1,7 @@
+query Dashboard {
+  viewer {
+    projects(first: 50) {
+      edges { node { name owner { id } } }
+    }
+  }
+}
