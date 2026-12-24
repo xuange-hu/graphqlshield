@@ -10,10 +10,22 @@ Tokenization instead of full parsing keeps the guard small and predictable for u
 
 ```bash
 cd graphqlshield
-python -m pip install -e .
+python -m pip install "graphqlshield @ git+https://github.com/xuange-hu/graphqlshield@v1"
 python -m graphqlshield --query config/example.graphql
 python -m graphqlshield --query config/example.graphql --format json
 python -m graphqlshield --query config/example.graphql --max-depth 5 --alias-limit 3
+```
+
+第一条命令输出：
+
+```text
+graphqlshield report
+  tokens      : 26
+  max depth   : 6
+  fields      : 9
+  findings    : 0
+  note: query stayed within all configured limits; absence of findings is not proof of safety
+  note: token-level guard is intentionally cheap; run it before opening a resolver
 ```
 
 ## 输出
